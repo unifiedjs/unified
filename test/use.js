@@ -522,6 +522,29 @@ test('`use`', async function (t) {
         }
       }
     )
+
+    await t.test(
+      'should not mutate the options of the processor a copy was made from',
+      async function () {
+        /** @type {Array<unknown>} */
+        const seen = []
+
+        const processor = unified().use(change, {alpha: 1})
+        const copy = processor().use(change, {bravo: 2})
+
+        processor.freeze()
+        copy.freeze()
+
+        assert.deepEqual(seen, [{alpha: 1}, {alpha: 1, bravo: 2}])
+
+        /**
+         * @param {unknown} options
+         */
+        function change(options) {
+          seen.push(options)
+        }
+      }
+    )
   })
 
   await t.test('reconfigure (to `array`)', async function (t) {
