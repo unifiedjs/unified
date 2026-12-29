@@ -17,6 +17,13 @@ test('`data`', async function (t) {
     assert.equal(unified().data('foo', 'bar').data('foo'), 'bar')
   })
 
+  await t.test(
+    'should yield falsy data as getter (defined)',
+    async function () {
+      assert.equal(unified().data('falsy', 0).data('falsy'), 0)
+    }
+  )
+
   await t.test('should not yield data prototypal fields', async function () {
     // @ts-expect-error: `toString` is not a typed key of `Data`.
     // But it exists on objects, so we test that here.

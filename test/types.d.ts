@@ -1,6 +1,7 @@
 declare module 'unified' {
   interface Data {
     baz?: 'qux' | undefined
+    falsy?: number | undefined
     foo?: 'bar' | undefined
     x?: boolean | undefined
     functionValue?: Function | undefined
