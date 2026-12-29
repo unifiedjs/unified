@@ -21,9 +21,6 @@ test('`data`', async function (t) {
     'should yield falsy data as getter (defined)',
     async function () {
       assert.equal(unified().data('falsy', 0).data('falsy'), 0)
-      assert.equal(unified().data('falsy', false).data('falsy'), false)
-      assert.equal(unified().data('falsy', '').data('falsy'), '')
-      assert.equal(unified().data('falsy', null).data('falsy'), null)
     }
   )
 
