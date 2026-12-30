@@ -185,9 +185,7 @@ test('`run`', async function (t) {
         unified()
           .use(function () {
             return function () {
-              return new Promise(function (resolve) {
-                resolve(otherNode)
-              })
+              return Promise.resolve(otherNode)
             }
           })
           .run(givenNode, function (error, tree) {
@@ -498,9 +496,7 @@ test('`run`', async function (t) {
         unified()
           .use(function () {
             return function () {
-              return new Promise(function (resolve) {
-                resolve(otherNode)
-              })
+              return Promise.resolve(otherNode)
             }
           })
           .run(givenNode)

@@ -15,9 +15,10 @@ test('`process`', async function (t) {
   })
 
   await t.test('should throw w/o `compiler`', async function () {
+    const processor = unified()
+    processor.parser = simpleParser
+
     assert.throws(function () {
-      const processor = unified()
-      processor.parser = simpleParser
       processor.process('')
     }, /Cannot `process` without `compiler`/)
   })

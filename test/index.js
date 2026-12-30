@@ -1,4 +1,4 @@
-/* eslint-disable import/no-unassigned-import */
+/* eslint-disable import-x/no-unassigned-import -- these files register tests. */
 import './core.js'
 import './data.js'
 import './freeze.js'
@@ -10,4 +10,3 @@ import './run.js'
 import './run-sync.js'
 import './stringify.js'
 import './use.js'
-/* eslint-enable import/no-unassigned-import */

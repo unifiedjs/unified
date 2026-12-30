@@ -16,9 +16,10 @@ test('`processSync`', async function (t) {
   })
 
   await t.test('should throw w/o `compiler`', async function () {
+    const processor = unified()
+    processor.parser = simpleParser
+
     assert.throws(function () {
-      const processor = unified()
-      processor.parser = simpleParser
       processor.processSync('')
     }, /Cannot `processSync` without `compiler`/)
   })
@@ -35,11 +36,11 @@ test('`processSync`', async function (t) {
   await t.test(
     'should throw transform errors from `processSync`',
     async function () {
-      assert.throws(function () {
-        const processor = unified()
-        processor.parser = simpleParser
-        processor.compiler = simpleCompiler
+      const processor = unified()
+      processor.parser = simpleParser
+      processor.compiler = simpleCompiler
 
+      assert.throws(function () {
         processor
           .use(function () {
             return function () {

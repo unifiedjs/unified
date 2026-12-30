@@ -139,7 +139,7 @@ console.log(String(file))
 
 Yields:
 
-```txt
+```text
 no issues found
 ```
 
@@ -171,7 +171,7 @@ To get to the syntax tree from text, there is a *[parser][api-parser]*.
 To get from that back to text, there is a *[compiler][api-compiler]*.
 This is the *[process][api-process]* of a *processor*.
 
-```ascii
+```text
 | ........................ process ........................... |
 | .......... parse ... | ... run ... | ... stringify ..........|
 
@@ -338,7 +338,7 @@ console.log(String(file))
 
 Yields:
 
-```txt
+```text
 1:16-1:24 warning Emphasis should use `*` as a marker                                 emphasis-marker remark-lint
 1:30-1:34 warning `guys` may be insensitive, use `people`, `persons`, `folks` instead gals-man        retext-equality
 
@@ -525,7 +525,7 @@ rehype
 
 Yields:
 
-```txt
+```text
 ~/node_modules/unified/index.js:426
     throw new Error(
     ^
@@ -1183,7 +1183,7 @@ await write(file) // Written to `example.html`.
 
 Yields:
 
-```txt
+```text
 example.md: no issues found
 ```
 
@@ -1289,7 +1289,7 @@ await write(file)
 
 Yields:
 
-```txt
+```text
 example.md: no issues found
 ```
 
@@ -1355,7 +1355,7 @@ unified()
 
 Yields:
 
-```txt
+```text
 no issues found
 ```
 
@@ -1685,149 +1685,7 @@ work on [`ware`][ware], as it was a huge initial inspiration.
 
 <!-- Definitions -->
 
-[logo]: https://raw.githubusercontent.com/unifiedjs/unified/93862e5/logo.svg?sanitize=true
-
-[build-badge]: https://github.com/unifiedjs/unified/workflows/main/badge.svg
-
-[build]: https://github.com/unifiedjs/unified/actions
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/unifiedjs/unified.svg
-
-[coverage]: https://codecov.io/github/unifiedjs/unified
-
-[downloads-badge]: https://img.shields.io/npm/dm/unified.svg
-
-[downloads]: https://www.npmjs.com/package/unified
-
-[size-badge]: https://img.shields.io/bundlejs/size/unified
-
-[size]: https://bundlejs.com/?q=unified
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
-
-[collective]: https://opencollective.com/unified
-
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
-
-[chat]: https://github.com/unifiedjs/unified/discussions
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
-
-[esmsh]: https://esm.sh
-
-[typescript]: https://www.typescriptlang.org
-
-[health]: https://github.com/unifiedjs/.github
-
-[contributing]: https://github.com/unifiedjs/.github/blob/main/contributing.md
-
-[support]: https://github.com/unifiedjs/.github/blob/main/support.md
-
-[coc]: https://github.com/unifiedjs/.github/blob/main/code-of-conduct.md
-
-[security]: https://github.com/unifiedjs/.github/blob/main/security.md
-
-[license]: license
-
-[author]: https://wooorm.com
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[site]: https://unifiedjs.com
-
-[rehype]: https://github.com/rehypejs/rehype
-
-[remark]: https://github.com/remarkjs/remark
-
-[retext]: https://github.com/retextjs/retext
-
-[syntax-tree]: https://github.com/syntax-tree
-
-[esast]: https://github.com/syntax-tree/esast
-
-[hast]: https://github.com/syntax-tree/hast
-
-[mdast]: https://github.com/syntax-tree/mdast
-
-[nlcst]: https://github.com/syntax-tree/nlcst
-
-[unist]: https://github.com/syntax-tree/unist
-
-[xast]: https://github.com/syntax-tree/xast
-
-[unified-engine]: https://github.com/unifiedjs/unified-engine
-
-[unified-args]: https://github.com/unifiedjs/unified-args
-
-[unified-engine-gulp]: https://github.com/unifiedjs/unified-engine-gulp
-
-[unified-language-server]: https://github.com/unifiedjs/unified-language-server
-
-[unified-stream]: https://github.com/unifiedjs/unified-stream
-
-[rehype-remark]: https://github.com/rehypejs/rehype-remark
-
-[rehype-retext]: https://github.com/rehypejs/rehype-retext
-
-[remark-rehype]: https://github.com/remarkjs/remark-rehype
-
-[remark-retext]: https://github.com/remarkjs/remark-retext
-
-[node]: https://github.com/syntax-tree/unist#node
-
-[vfile]: https://github.com/vfile/vfile
-
-[vfile-compatible]: https://github.com/vfile/vfile#compatible
-
-[vfile-value]: https://github.com/vfile/vfile#value
-
-[vfile-utilities]: https://github.com/vfile/vfile#list-of-utilities
-
-[rehype-react]: https://github.com/rehypejs/rehype-react
-
-[trough]: https://github.com/wooorm/trough#function-fninput-next
-
-[rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
-
-[remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
-
-[retext-plugins]: https://github.com/retextjs/retext/blob/main/doc/plugins.md#list-of-plugins
-
-[awesome-rehype]: https://github.com/rehypejs/awesome-rehype
-
-[awesome-remark]: https://github.com/remarkjs/awesome-remark
-
-[awesome-retext]: https://github.com/retextjs/awesome-retext
-
-[topic-rehype-plugin]: https://github.com/topics/rehype-plugin
-
-[topic-remark-plugin]: https://github.com/topics/remark-plugin
-
-[topic-retext-plugin]: https://github.com/topics/retext-plugin
-
-[types-hast]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast
-
-[types-mdast]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast
-
-[types-nlcst]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/nlcst
-
-[preliminary]: https://github.com/retextjs/retext/commit/8fcb1f
-
-[externalised]: https://github.com/remarkjs/remark/commit/9892ec
-
-[published]: https://github.com/unifiedjs/unified/commit/2ba1cf
-
-[ware]: https://github.com/segmentio/ware
-
 [api]: #api
-
-[contribute]: #contribute
-
-[overview]: #overview
-
-[sponsor]: #sponsor
 
 [api-compile-result-map]: #compileresultmap
 
@@ -1864,3 +1722,145 @@ work on [`ware`][ware], as it was a huge initial inspiration.
 [api-transform-callback]: #transformcallback
 
 [api-transformer]: #transformer
+
+[author]: https://wooorm.com
+
+[awesome-rehype]: https://github.com/rehypejs/awesome-rehype
+
+[awesome-remark]: https://github.com/remarkjs/awesome-remark
+
+[awesome-retext]: https://github.com/retextjs/awesome-retext
+
+[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+
+[build]: https://github.com/unifiedjs/unified/actions
+
+[build-badge]: https://github.com/unifiedjs/unified/workflows/main/badge.svg
+
+[chat]: https://github.com/unifiedjs/unified/discussions
+
+[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+
+[coc]: https://github.com/unifiedjs/.github/blob/main/code-of-conduct.md
+
+[collective]: https://opencollective.com/unified
+
+[contribute]: #contribute
+
+[contributing]: https://github.com/unifiedjs/.github/blob/main/contributing.md
+
+[coverage]: https://codecov.io/github/unifiedjs/unified
+
+[coverage-badge]: https://img.shields.io/codecov/c/github/unifiedjs/unified.svg
+
+[downloads]: https://www.npmjs.com/package/unified
+
+[downloads-badge]: https://img.shields.io/npm/dm/unified.svg
+
+[esast]: https://github.com/syntax-tree/esast
+
+[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[esmsh]: https://esm.sh
+
+[externalised]: https://github.com/remarkjs/remark/commit/9892ec
+
+[hast]: https://github.com/syntax-tree/hast
+
+[health]: https://github.com/unifiedjs/.github
+
+[license]: license
+
+[logo]: https://raw.githubusercontent.com/unifiedjs/unified/93862e5/logo.svg?sanitize=true
+
+[mdast]: https://github.com/syntax-tree/mdast
+
+[nlcst]: https://github.com/syntax-tree/nlcst
+
+[node]: https://github.com/syntax-tree/unist#node
+
+[npm]: https://docs.npmjs.com/cli/install
+
+[overview]: #overview
+
+[preliminary]: https://github.com/retextjs/retext/commit/8fcb1f
+
+[published]: https://github.com/unifiedjs/unified/commit/2ba1cf
+
+[rehype]: https://github.com/rehypejs/rehype
+
+[rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
+
+[rehype-react]: https://github.com/rehypejs/rehype-react
+
+[rehype-remark]: https://github.com/rehypejs/rehype-remark
+
+[rehype-retext]: https://github.com/rehypejs/rehype-retext
+
+[remark]: https://github.com/remarkjs/remark
+
+[remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
+
+[remark-rehype]: https://github.com/remarkjs/remark-rehype
+
+[remark-retext]: https://github.com/remarkjs/remark-retext
+
+[retext]: https://github.com/retextjs/retext
+
+[retext-plugins]: https://github.com/retextjs/retext/blob/main/doc/plugins.md#list-of-plugins
+
+[security]: https://github.com/unifiedjs/.github/blob/main/security.md
+
+[site]: https://unifiedjs.com
+
+[size]: https://bundlejs.com/?q=unified
+
+[size-badge]: https://img.shields.io/bundlejs/size/unified
+
+[sponsor]: #sponsor
+
+[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+
+[support]: https://github.com/unifiedjs/.github/blob/main/support.md
+
+[syntax-tree]: https://github.com/syntax-tree
+
+[topic-rehype-plugin]: https://github.com/topics/rehype-plugin
+
+[topic-remark-plugin]: https://github.com/topics/remark-plugin
+
+[topic-retext-plugin]: https://github.com/topics/retext-plugin
+
+[trough]: https://github.com/wooorm/trough#function-fninput-next
+
+[types-hast]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast
+
+[types-mdast]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast
+
+[types-nlcst]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/nlcst
+
+[typescript]: https://www.typescriptlang.org
+
+[unified-args]: https://github.com/unifiedjs/unified-args
+
+[unified-engine]: https://github.com/unifiedjs/unified-engine
+
+[unified-engine-gulp]: https://github.com/unifiedjs/unified-engine-gulp
+
+[unified-language-server]: https://github.com/unifiedjs/unified-language-server
+
+[unified-stream]: https://github.com/unifiedjs/unified-stream
+
+[unist]: https://github.com/syntax-tree/unist
+
+[vfile]: https://github.com/vfile/vfile
+
+[vfile-compatible]: https://github.com/vfile/vfile#compatible
+
+[vfile-utilities]: https://github.com/vfile/vfile#list-of-utilities
+
+[vfile-value]: https://github.com/vfile/vfile#value
+
+[ware]: https://github.com/segmentio/ware
+
+[xast]: https://github.com/syntax-tree/xast

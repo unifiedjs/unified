@@ -63,7 +63,7 @@ test('`use`', async function (t) {
       })
       .freeze()
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should support a plugin w/ options', function () {
@@ -79,7 +79,7 @@ test('`use`', async function (t) {
       }, givenOptions)
       .freeze()
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should support a list of plugins', function () {
@@ -118,7 +118,7 @@ test('`use`', async function (t) {
       ])
       .freeze()
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should support a list of tuples and plugins', function () {
@@ -211,7 +211,7 @@ test('`use`', async function (t) {
       assert.throws(function () {
         // @ts-expect-error: check how invalid `plugins` is handled.
         unified().use({plugins: {foo: true}})
-      }, /Expected a list of plugins, not `\[object Object]`/)
+      }, /Expected a list of plugins, not `\[object Object\]`/)
     }
   )
 
@@ -1315,7 +1315,7 @@ test('`use`', async function (t) {
           assert.equal(arguments.length, 4)
           assert.deepEqual(a, mergedOptions)
           assert.deepEqual(b, otherOptions)
-          assert.deepEqual(c, undefined)
+          assert.equal(c, undefined)
           assert.deepEqual(d, otherOptions)
           calls++
         }

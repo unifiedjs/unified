@@ -9,15 +9,15 @@ import {unified} from './index.js'
 expectType<Processor>(unified())
 expectType<Processor>(unified().freeze())
 
-type ReactNode = {
+interface ReactNode {
   kind: string
 }
 
-type ExampleOptionalOptions = {
+interface ExampleOptionalOptions {
   example?: string | null | undefined
 }
 
-type ExampleRequiredOptions = {
+interface ExampleRequiredOptions {
   example: string
 }
 
@@ -105,7 +105,7 @@ unified().use(
 // ## Plugin w/ optional options
 
 function pluginWithOptionalOptionsImplicit(
-  options?: ExampleOptionalOptions | null | undefined
+  options?: ExampleOptionalOptions | null
 ) {
   expectType<ExampleOptionalOptions | null | undefined>(options)
 }

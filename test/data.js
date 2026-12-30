@@ -52,7 +52,7 @@ test('`data`', async function (t) {
       .data('functionValue', value)()
       .data('functionValue')
 
-    assert(typeof actual === 'function')
+    assert.ok(typeof actual === 'function')
     assert.equal(actual, value)
 
     function value() {

@@ -20,12 +20,16 @@ const result = file
     return 'extends CallableInstance<[], Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>>'
   })
   .replace(
-    /\.\.\.parameters: (Parameters_\d) \| \[boolean] \| undefined/,
+    /\.\.\.parameters: (Parameters_\d) \| \[boolean\] \| undefined/,
     /**
+     * Fix the parameters.
      *
      * @param {string} $0
+     *   Whole match.
      * @param {string} $1
+     *   Name of the type parameter.
      * @returns {string}
+     *   Replacement.
      */
     function ($0, $1) {
       console.log(
@@ -35,9 +39,12 @@ const result = file
     }
   )
   .replace(
-    /\.\.\.parameters: \(Parameters \| \[boolean]\)\[]/,
+    /\.\.\.parameters: \(Parameters \| \[boolean\]\)\[\]/,
     /**
+     * Fix the parameters.
+     *
      * @returns {string}
+     *   Replacement.
      */
     function () {
       console.log(
