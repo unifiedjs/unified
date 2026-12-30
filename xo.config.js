@@ -17,7 +17,9 @@ const xoConfig = [
       'jsdoc/reject-any-type': 'off',
       'jsdoc/reject-function-type': 'off',
       'jsdoc/require-asterisk-prefix': 'off',
+      'jsdoc/require-param-description': 'off',
       'jsdoc/require-returns-check': 'off',
+      'jsdoc/require-returns-description': 'off',
       'jsdoc/valid-types': 'off',
       'no-shadow': 'off',
       'prefer-arrow-callback': 'off',
@@ -43,8 +45,6 @@ const xoConfig = [
     files: ['test/**/*.js'],
     rules: {
       'jsdoc/require-description': 'off',
-      'jsdoc/require-param-description': 'off',
-      'jsdoc/require-returns-description': 'off',
       'node-test/no-import-test-files': 'off',
       'node-test/prefer-equality-assertion': 'off',
       'unicorn/no-array-sort': 'off',
