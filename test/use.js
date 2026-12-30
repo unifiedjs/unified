@@ -286,6 +286,14 @@ test('`use`', async function (t) {
     )
   })
 
+  await t.test('should not mutate given settings', function () {
+    const settings = {foo: true}
+    unified()
+      .data('settings', settings)
+      .use({settings: {bar: true}})
+    assert.deepEqual(settings, {foo: true})
+  })
+
   await t.test('should support extending presets', function () {
     let calls = 0
     const processor = unified()
@@ -522,6 +530,14 @@ test('`use`', async function (t) {
         }
       }
     )
+
+    await t.test('should not mutate given options', function () {
+      const options = {alpha: 1}
+      unified().use(plugin, options).use(plugin, {bravo: 2})
+      assert.deepEqual(options, {alpha: 1})
+      /** @param {unknown} _options */
+      function plugin(_options) {}
+    })
   })
 
   await t.test('reconfigure (to `array`)', async function (t) {
