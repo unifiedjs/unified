@@ -4,17 +4,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: unified
       - uses: actions/setup-node@v7
         with:
           node-version: node
-      - run: npm install
-      - run: npm run build
+      - run: npm install && npm run build
+        working-directory: unified
       - uses: actions/checkout@v7
         with:
-          path: canary/${{matrix.package}}
+          path: canary
           repository: ${{matrix.package}}
-      - run: npm install && npx rimraf "node_modules/**/unified" && npm test
-        working-directory: canary/${{matrix.package}}
+      - run: npm install --install-links --no-save ../unified && npm test
+        working-directory: canary
     strategy:
       fail-fast: false
       matrix:
