@@ -56,7 +56,7 @@ unified is two things:
 * **unified** is a collective of 500+ free and open source packages that work
   with content as structured data (ASTs)
 * `unified` (this project) is the core package,
-  used in 1.3m+ projects on GH,
+  used in 2.1m+ projects on GH,
   to process content with plugins
 
 Several ecosystems are built on unified around different kinds of content.
