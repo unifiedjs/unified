@@ -9,6 +9,17 @@ test('`run`', async function (t) {
   const otherNode = {type: 'charlie'}
   const givenError = new Error('delta')
 
+  await t.test('should pass plugin errors on', async function () {
+    const processor = unified().use(function () {
+      throw new Error('Alfred')
+    })
+
+    await assert.rejects(processor.run(givenNode), /Alfred/)
+    processor.run(givenNode, function (error) {
+      assert.match(String(error), /Alfred/)
+    })
+  })
+
   await t.test('should pass/yield expected values', async function () {
     await new Promise(function (resolve) {
       unified().run(givenNode, givenFile, function (error, tree, file) {

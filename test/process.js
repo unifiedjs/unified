@@ -70,6 +70,40 @@ test('`process`', async function (t) {
     }, /^Error: Alfred$/)
   })
 
+  await t.test('should pass plugin errors on', async function () {
+    const processor = unified().use(fail)
+
+    await assert.rejects(processor.process(givenFile), /Alfred/)
+    processor.process(givenFile, function (error) {
+      assert.match(String(error), /Alfred/)
+    })
+  })
+
+  await t.test('should pass parser errors on', async function () {
+    const processor = unified()
+    processor.parser = fail
+    processor.compiler = simpleCompiler
+
+    await assert.rejects(processor.process(givenFile), /Alfred/)
+    processor.process(givenFile, function (error) {
+      assert.match(String(error), /Alfred/)
+    })
+  })
+
+  await t.test('should pass compiler errors on', async function () {
+    const processor = unified().use(() => async () => {})
+    processor.parser = simpleParser
+    processor.compiler = fail
+
+    await assert.rejects(processor.process(givenFile), /Alfred/)
+    await new Promise(function (resolve) {
+      processor.process(givenFile, function (error) {
+        assert.match(String(error), /Alfred/)
+        resolve(undefined)
+      })
+    })
+  })
+
   await t.test(
     'should support `process` w/o `done` (promise)',
     async function () {
@@ -95,3 +129,10 @@ test('`process`', async function (t) {
     }
   )
 })
+
+/**
+ * @returns {never}
+ */
+function fail() {
+  throw new Error('Alfred')
+}
