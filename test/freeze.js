@@ -217,6 +217,16 @@ test('`freeze`', async function (t) {
 
       assert.equal(index, 2)
     })
+
+    await t.test('should keep throwing if a plugin threw', function () {
+      const processor = unified().use(function () {
+        this.freeze()
+        throw new Error('alpha')
+      })
+
+      assert.throws(() => processor.freeze(), /alpha/)
+      assert.throws(() => processor.runSync({type: 'bravo'}), /alpha/)
+    })
   })
 })
 
