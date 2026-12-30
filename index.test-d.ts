@@ -596,3 +596,36 @@ const rehypeClassNames: Plugin<[], HastRoot> = function () {
 expectType<Processor<undefined, MdastRoot, HastRoot>>(
   unified().use(remarkLint).use(rehypeClassNames)
 )
+
+// # Plugins w/ unions
+
+const rehypeStringifyEither: Plugin<[], HastRoot, Uint8Array | string> =
+  function () {
+    // Empty.
+  }
+
+expectType<
+  Processor<undefined, HastRoot, HastRoot, HastRoot, Uint8Array | string>
+>(unified().use(rehypeStringifyEither).use(rehypeClassNames))
+
+const eitherLint: Plugin<[], HastRoot | MdastRoot> = function () {
+  // Empty.
+}
+
+expectType<
+  Processor<
+    undefined,
+    HastRoot | MdastRoot,
+    HastRoot | MdastRoot,
+    HastRoot,
+    string
+  >
+>(unified().use(eitherLint).use(rehypeStringify))
+
+const maybeRehype: Plugin<[], MdastRoot, HastRoot | undefined> = function () {
+  // Empty.
+}
+
+expectType<
+  Processor<undefined, MdastRoot, HastRoot | undefined, HastRoot, string>
+>(unified().use(maybeRehype).use(rehypeStringify))
