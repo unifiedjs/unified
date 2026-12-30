@@ -217,6 +217,38 @@ test('`freeze`', async function (t) {
 
       assert.equal(index, 2)
     })
+
+    await t.test(
+      'should not skip a plugin that threw when freezing again',
+      function () {
+        let index = 0
+
+        const processor = unified().use(function () {
+          index++
+
+          if (index === 1) {
+            throw new Error('boom')
+          }
+
+          return function (tree) {
+            tree.type = 'transformed'
+          }
+        })
+
+        assert.throws(function () {
+          processor.freeze()
+        }, /boom/)
+
+        // The plugin is retried instead of being silently skipped, so
+        // its transformer is registered on the second attempt.
+        processor.freeze()
+
+        assert.equal(index, 2)
+        assert.deepEqual(processor.runSync({type: 'root'}), {
+          type: 'transformed'
+        })
+      }
+    )
   })
 })
 
